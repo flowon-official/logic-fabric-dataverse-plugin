@@ -4,6 +4,10 @@ Each release is tagged `v<version>`. Releases before 0.10.0 were made from
 [flowon-official/ai-plugins](https://github.com/flowon-official/ai-plugins) (then named claude-plugins), tagged
 `logic-fabric-dataverse-v<version>`; this repository keeps their history and tags them `v<version>`.
 
+## 0.15.1 (2026-12-12)
+
+- The plugin's icon is named in its Claude manifest (`icon`), for the directory listing.
+
 ## 0.15.0 (2026-11-26)
 
 - The requirements document draws each business process in BPMN notation: lanes for who acts, user tasks for the
