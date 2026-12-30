@@ -19,20 +19,20 @@ You need:
 - **A Dataverse user** with Logic Fabric author privileges in the development environment.
 - **Claude Code** and **Node.js 18 or later** (the workflow's hooks run on Node.js).
 - **A git repository** for your Logic Fabric work, usually your solution's ALM repository.
-- **The Logic Fabric CLI plugin** (`flowon-dynamics`), optional: Claude uses it to export, import and deploy
-  solutions and to set up your pipelines.
+- **The Logic Fabric Dataverse CLI plugin** (`logic-fabric-dataverse-cli`), optional: Claude uses it, with the
+  `flowon-dynamics` command-line tool, to export, import and deploy solutions and to set up your pipelines.
 
 Your administrator also needs to set up sign-in once for your organization: see
 [Set up sign-in](#set-up-sign-in-administrators).
 
 ## Install
 
-1. Add the marketplace and install the plugin, and the Logic Fabric CLI plugin if you deploy with the CLI:
+1. Add the marketplace and install the plugin, and the Logic Fabric Dataverse CLI plugin if you deploy with the CLI:
 
    ```bash
    claude plugin marketplace add flowon-official/ai-plugins
    claude plugin install logic-fabric-dataverse@flowon
-   claude plugin install flowon-dynamics@flowon
+   claude plugin install logic-fabric-dataverse-cli@flowon
    ```
 
 2. When Claude Code asks for the **Logic Foundry MCP endpoint**, enter your server's address. You can change it
@@ -329,8 +329,8 @@ generated, so the command adds it to `logic-fabric/.gitignore`.
 | Hooks | gate, dataverse, stage, approval, context, export, dashboard | Foundry changes only during a change's build, against the approved plan; other commands that change Dataverse under the same rules, asked for each time and never for test or production; stages only move forward and a change can't retire its own tests; approvals stamped with the approved file's hash; the active change's state at each prompt; each saved artifact's source and link written to the change folder; the dashboard kept current |
 | MCP server | `foundry` | The connection to your Logic Foundry server |
 
-The plugin does not include or host a server. It only connects to yours. The command-line tools are in the Logic
-Fabric CLI plugin, `flowon-dynamics`.
+The plugin does not include or host a server. It only connects to yours. The Logic Fabric
+Dataverse CLI plugin, `logic-fabric-dataverse-cli`, uses the `flowon-dynamics` command-line tool.
 
 The `logic-fabric/` folder is shared with the plugins of the other Logic Fabric offerings: `workspace.yaml` names the
 offering it belongs to, and this plugin works only in a workspace for `dataverse`.
