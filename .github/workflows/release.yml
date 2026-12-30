@@ -9,10 +9,10 @@ on:
 
 jobs:
   ci:
-    uses: flowon-official/plugin-tools/.github/workflows/plugin-ci.yml@v1
+    uses: flowon-official/ai-plugin-tools/.github/workflows/plugin-ci.yml@v1
   release:
     needs: ci
-    uses: flowon-official/plugin-tools/.github/workflows/plugin-release.yml@v1
+    uses: flowon-official/ai-plugin-tools/.github/workflows/plugin-release.yml@v1
     permissions:
       contents: write
     secrets: inherit

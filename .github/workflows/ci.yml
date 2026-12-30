@@ -5,4 +5,4 @@ on:
 
 jobs:
   ci:
-    uses: flowon-official/plugin-tools/.github/workflows/plugin-ci.yml@v1
+    uses: flowon-official/ai-plugin-tools/.github/workflows/plugin-ci.yml@v1
